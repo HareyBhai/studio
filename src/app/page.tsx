@@ -8,38 +8,34 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter, SidebarInset } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
-import { Download, Github, Linkedin, Mail, Phone, MapPin, Upload, Loader2 } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { useToast } from "@/hooks/use-toast";
-import { extractResumeData } from "@/ai/flows/extract-resume-data-flow";
-import { z } from "zod";
+import { Download, Github, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 
-const ResumeDataSchema = z.object({
-  name: z.string().describe('The full name of the person.'),
-  title: z.string().describe('The professional title, like "Senior Software Engineer".'),
-  location: z.string().describe('The city and state, like "San Francisco, CA".'),
-  initials: z.string().describe('The initials of the name.'),
-  summary: z.string().describe('A 1-2 paragraph summary of the person\'s professional background.'),
-  contact: z.object({
-    email: z.string().describe('The email address.'),
-    phone: z.string().describe('The phone number.'),
-    linkedin: z.string().describe('The LinkedIn profile URL or username.'),
-    github: z.string().describe('The GitHub profile username.'),
-  }),
-  experience: z.array(z.object({
-    company: z.string().describe('The name of the company.'),
-    role: z.string().describe('The role or title at the company.'),
-    period: z.string().describe('The start and end dates of the employment.'),
-    description: z.string().describe('A description of the responsibilities and achievements.'),
-  })),
-  education: z.array(z.object({
-    institution: z.string().describe('The name of the educational institution.'),
-    degree: z.string().describe('The degree obtained.'),
-    period: z.string().describe('The start and end dates of the education.'),
-  })),
-  skills: z.array(z.string()).describe('A list of skills.'),
-});
-export type ResumeData = z.infer<typeof ResumeDataSchema>;
+// The shape of the resume data
+export type ResumeData = {
+  name: string;
+  title: string;
+  location: string;
+  initials: string;
+  summary: string;
+  contact: {
+    email: string;
+    phone: string;
+    linkedin: string;
+    github: string;
+  };
+  experience: Array<{
+    company: string;
+    role: string;
+    period: string;
+    description: string;
+  }>;
+  education: Array<{
+    institution: string;
+    degree: string;
+    period: string;
+  }>;
+  skills: string[];
+};
 
 
 const initialResumeData: ResumeData = {
@@ -96,39 +92,6 @@ const initialResumeData: ResumeData = {
 
 export default function ProfolioPage() {
   const [resumeData, setResumeData] = useState<ResumeData>(initialResumeData);
-  const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
-
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = async (e) => {
-        const resumeDataUri = e.target?.result as string;
-        if (resumeDataUri) {
-          setIsLoading(true);
-          try {
-            const extractedData = await extractResumeData({ resumeDataUri });
-            setResumeData(extractedData);
-            toast({
-              title: "Success",
-              description: "Your resume has been parsed and the information updated.",
-            });
-          } catch (error) {
-            console.error(error);
-            toast({
-              variant: "destructive",
-              title: "Error",
-              description: "There was an error parsing your resume. Please try again.",
-            });
-          } finally {
-            setIsLoading(false);
-          }
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-  };
 
   return (
     <SidebarProvider>
@@ -211,38 +174,6 @@ export default function ProfolioPage() {
             </div>
             
             <main className="space-y-12">
-              <section id="uploader">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-2xl font-bold">Upload Your Resume</CardTitle>
-                    <CardDescription>
-                      Upload your resume (PDF or image) and we'll use AI to automatically fill in your details.
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex items-center gap-4">
-                      <label htmlFor="resume-upload" className="w-full">
-                        <Button asChild className="w-full cursor-pointer">
-                          {isLoading ? (
-                            <>
-                              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                              <span>Parsing...</span>
-                            </>
-                          ) : (
-                            <>
-                              <Upload className="mr-2" />
-                              <span>Upload Resume</span>
-                            </>
-                          )}
-                        </Button>
-                      </label>
-                      <Input id="resume-upload" type="file" className="hidden" onChange={handleFileChange} accept="application/pdf,image/*" disabled={isLoading} />
-                    </div>
-                  </CardContent>
-                </Card>
-              </section>
-
-
               <section id="summary">
                 <Card>
                   <CardHeader>
