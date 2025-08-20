@@ -156,7 +156,7 @@ export default function ProfolioPage() {
               <SidebarHeader>
                 <div className="flex flex-col items-center text-center gap-4">
                   <Avatar className="h-24 w-24 border-2 border-sidebar-accent">
-                    <AvatarImage src={"https://placehold.co/128x128.png"} alt={resumeData.name} data-ai-hint="person portrait"/>
+                    <AvatarImage src={"/profilephoto.png"} alt={resumeData.name} data-ai-hint="person portrait"/>
                     <AvatarFallback>{resumeData.initials}</AvatarFallback>
                   </Avatar>
                   <div>
