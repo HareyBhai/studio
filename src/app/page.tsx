@@ -29,64 +29,118 @@ export type ResumeData = {
     period: string;
     description: string;
   }>;
+  projects: Array<{
+    name: string;
+    description: string;
+    techStack: string;
+    year: string;
+  }>;
   education: Array<{
     institution: string;
     degree: string;
     period: string;
+    cgpa?: string;
+    percentage?: string;
   }>;
-  skills: string[];
+  skills: {
+    languages: string[];
+    core: string[];
+    frontend: string[];
+    backend: string[];
+    tools: string[];
+  };
+  certifications: Array<{
+    name: string;
+    issuer: string;
+    year: string;
+  }>;
+  achievements: Array<{
+    platform: string;
+    details: string;
+    link?: string;
+  }>;
 };
 
 
 const initialResumeData: ResumeData = {
-  name: "Alex Doe",
-  title: "Senior Software Engineer",
-  location: "San Francisco, CA",
-  initials: "AD",
-  summary: "A passionate and creative senior software engineer with over 10 years of experience in building and scaling web applications. Expertise in JavaScript, React, Node.js, and cloud architectures. Proven ability to lead projects and mentor junior developers to achieve technical excellence.",
+  name: "Hari Hara Sudhan J",
+  title: "Full Stack Developer",
+  location: "Tamil Nadu, India",
+  initials: "HJ",
+  summary: "A passionate and motivated developer with experience in building responsive web applications using the MERN stack. Strong foundation in both front-end and back-end development, with a focus on creating user-friendly interfaces and efficient, scalable solutions. Eager to contribute to challenging projects and continue learning new technologies.",
   contact: {
-    email: "alex.doe@example.com",
-    phone: "+1 (123) 456-7890",
-    linkedin: "linkedin.com/in/alexdoe",
-    github: "github.com/alexdoe",
+    email: "hariharasudhan.j2022ece@sece.ac.in",
+    phone: "+91 8870600196",
+    linkedin: "linkedin.com/in/hari-hara-sudhan-j",
+    github: "github.com/HARIHARASUDHAN-J",
   },
   experience: [
     {
-      company: "Tech Solutions Inc.",
-      role: "Senior Software Engineer",
-      period: "2018 - Present",
-      description: "Led the development of a high-traffic e-commerce platform using Next.js and TypeScript. Architected and implemented a microservices-based backend on AWS. Improved application performance by 40% through code optimization and infrastructure upgrades. Mentored a team of 5 junior engineers.",
+      company: "Better Tomorrow",
+      role: "MERN Stack Intern",
+      period: "2024",
+      description: "Designed and developed a responsive personal portfolio website to showcase skills, education, and professional background. Implemented a clean and user-friendly interface with intuitive navigation, a contact section, and integrated GitHub and LinkedIn profile links. Optimized for all screen sizes to ensure accessibility and professional presentation.",
     },
     {
-      company: "Innovate Co.",
-      role: "Software Engineer",
-      period: "2015 - 2018",
-      description: "Developed and maintained features for a large-scale social media application. Worked extensively with React, Redux, and Node.js. Contributed to CI/CD pipeline improvements, reducing deployment times by 50%.",
+      company: "Octanet Services PVT LTD",
+      role: "Web Development Intern",
+      period: "2024",
+      description: "Contributed and learned core concepts of front-end and back-end web development. Developed a responsive To-Do List web application with task creation, update and delete features. Gained practical experience in building interactive UIs and managing project workflows.",
     },
-    {
-      company: "Web Crafters",
-      role: "Junior Web Developer",
-      period: "2013 - 2015",
-      description: "Built responsive websites for various clients using HTML, CSS, and jQuery. Gained foundational knowledge in web development and agile methodologies.",
-    },
+  ],
+  projects: [
+      {
+        name: "Ultrasonic Animal Repellent",
+        description: "Our project aims to develop an ultrasonic animal repellent device designed to deter unwanted animals from entering specific areas, such as gardens, yards, or farms. Ultrasonic sound waves, which are inaudible to humans but irritating to many animals, will be emitted by the device to discourage them from approaching.",
+        techStack: "IOT, ML, MySQL",
+        year: "2024"
+      },
+      {
+        name: "Credit based Waste Management System",
+        description: "Designed an IoT-based system that rewards waste disposal with redeemable credits. Utilized a webcam for waste identification, a load cell for weight measurement, and an RFID-based card to store points. Integrated machine learning for waste classification, embedded systems for sensor control, and a backend server for credit management.",
+        techStack: "IOT, ML, FIREBASE",
+        year: "2023"
+      }
   ],
   education: [
     {
-      institution: "State University",
-      degree: "M.S. in Computer Science",
-      period: "2011 - 2013",
+      institution: "Sri Eshwar College of Engineering",
+      degree: "B.E. in Electronics and Communication Engineering",
+      period: "2022 - 2026",
+      cgpa: "7.5 (Up to 6th Sem)",
     },
     {
-      institution: "City College",
-      degree: "B.S. in Information Technology",
-      period: "2007 - 2011",
+      institution: "Senthil Public School",
+      degree: "HSC",
+      period: "2019 - 2021",
+      percentage: "79.4%",
+    },
+     {
+      institution: "St. Joseph’s Academy",
+      degree: "SSLC",
+      period: "2018 - 2019",
+      percentage: "73.6%",
     },
   ],
-  skills: [
-    "JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Express",
-    "Python", "GraphQL", "REST APIs", "PostgreSQL", "MongoDB", "Docker",
-    "Kubernetes", "AWS", "CI/CD", "Agile Methodologies", "Git", "Figma"
+  skills: {
+    languages: ["Java", "CSS", "HTML", "Python", "C++", "Embedded C"],
+    core: ["Data Structures and Algorithm", "OOPs", "IOT"],
+    frontend: ["HTML", "CSS", "Javascript", "ReactJS"],
+    backend: ["SQL", "NodeJS"],
+    tools: ["VS code", "Eclipse", "GitHub", "Canva", "MongoDB", "Google Colab", "Arduino IDE", "Figma"]
+  },
+  certifications: [
+      { name: "Mastering Data Structures & Algorithms using C and C++", issuer: "Udemy", year: "2024" },
+      { name: "Full Stack", issuer: "Coursera", year: "2024" },
+      { name: "Cloud Computing", issuer: "NPTEL", year: "2023" },
+      { name: "SQL(Intermediate)", issuer: "HackerRank", year: "2024" }
   ],
+  achievements: [
+    { platform: "Leetcode", details: "Solved 150+ problems | Global Ranking- 351,361 | Max Rating - 1,554", link: "https://leetcode.com/u/hariharasudhan2004/" },
+    { platform: "Codechef", details: "Solved 250+ problems", link: "https://www.codechef.com/users/hari_sudhan_24" },
+    { platform: "Hackerrank", details: "Badges-3 Star in C | 2 Star in Java", link: "https://www.hackerrank.com/profile/hariharasudhan_1" },
+    { platform: "Project Expo", details: "Secured 3rd place in the Project Expo 2024 held in Sri Eshwar College of Engineering."}
+  ]
 };
 
 
@@ -157,7 +211,7 @@ export default function ProfolioPage() {
               </SidebarMenu>
             </div>
             <SidebarFooter>
-               <a href="/alex-doe-resume.pdf" download className="w-full">
+               <a href="/hari-hara-sudhan-j-resume.pdf" download className="w-full">
                   <Button variant="outline" className="w-full border-accent hover:bg-accent/50">
                     <Download className="mr-2" />
                     Download Resume
@@ -188,7 +242,7 @@ export default function ProfolioPage() {
               <section id="experience">
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-2xl font-bold">Work Experience</CardTitle>
+                    <CardTitle className="text-2xl font-bold">Internships</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-8">
                     {resumeData.experience.map((job, index) => (
@@ -197,6 +251,25 @@ export default function ProfolioPage() {
                          <p className="text-sm text-muted-foreground">{job.period}</p>
                          <h3 className="mt-1 text-lg font-semibold text-foreground">{job.role} at {job.company}</h3>
                          <p className="mt-2 text-muted-foreground leading-relaxed">{job.description}</p>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </section>
+
+               <section id="projects">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-2xl font-bold">Projects</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-8">
+                    {resumeData.projects.map((project, index) => (
+                      <div key={index} className="relative pl-6 before:absolute before:left-0 before:top-2 before:h-full before:w-px before:bg-border last:before:hidden">
+                         <div className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-accent"></div>
+                          <p className="text-sm text-muted-foreground">{project.year}</p>
+                         <h3 className="mt-1 text-lg font-semibold text-foreground">{project.name}</h3>
+                         <p className="mt-2 text-muted-foreground leading-relaxed">{project.description}</p>
+                         <p className="mt-2 text-sm text-muted-foreground/80"><strong>Tech Stack:</strong> {project.techStack}</p>
                       </div>
                     ))}
                   </CardContent>
@@ -214,6 +287,8 @@ export default function ProfolioPage() {
                          <p className="text-sm text-muted-foreground">{edu.period}</p>
                          <h3 className="mt-1 text-lg font-semibold text-foreground">{edu.degree}</h3>
                          <p className="text-muted-foreground">{edu.institution}</p>
+                         {edu.cgpa && <p className="text-sm text-muted-foreground">CGPA: {edu.cgpa}</p>}
+                         {edu.percentage && <p className="text-sm text-muted-foreground">Percentage: {edu.percentage}</p>}
                       </div>
                     ))}
                   </CardContent>
@@ -225,9 +300,80 @@ export default function ProfolioPage() {
                   <CardHeader>
                     <CardTitle className="text-2xl font-bold">Skills</CardTitle>
                   </CardHeader>
-                  <CardContent className="flex flex-wrap gap-2">
-                    {resumeData.skills.map(skill => (
-                      <Badge key={skill} variant="secondary" className="text-sm py-1 px-3">{skill}</Badge>
+                  <CardContent className="space-y-4">
+                    <div>
+                        <h4 className="font-semibold mb-2">Languages</h4>
+                        <div className="flex flex-wrap gap-2">
+                            {resumeData.skills.languages.map(skill => (
+                            <Badge key={skill} variant="secondary" className="text-sm py-1 px-3">{skill}</Badge>
+                            ))}
+                        </div>
+                    </div>
+                     <div>
+                        <h4 className="font-semibold mb-2">Core Concepts</h4>
+                        <div className="flex flex-wrap gap-2">
+                            {resumeData.skills.core.map(skill => (
+                            <Badge key={skill} variant="secondary" className="text-sm py-1 px-3">{skill}</Badge>
+                            ))}
+                        </div>
+                    </div>
+                     <div>
+                        <h4 className="font-semibold mb-2">Frontend</h4>
+                        <div className="flex flex-wrap gap-2">
+                            {resumeData.skills.frontend.map(skill => (
+                            <Badge key={skill} variant="secondary" className="text-sm py-1 px-3">{skill}</Badge>
+                            ))}
+                        </div>
+                    </div>
+                     <div>
+                        <h4 className="font-semibold mb-2">Backend</h4>
+                        <div className="flex flex-wrap gap-2">
+                            {resumeData.skills.backend.map(skill => (
+                            <Badge key={skill} variant="secondary" className="text-sm py-1 px-3">{skill}</Badge>
+                            ))}
+                        </div>
+                    </div>
+                     <div>
+                        <h4 className="font-semibold mb-2">Tools</h4>
+                        <div className="flex flex-wrap gap-2">
+                            {resumeData.skills.tools.map(skill => (
+                            <Badge key={skill} variant="secondary" className="text-sm py-1 px-3">{skill}</Badge>
+                            ))}
+                        </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </section>
+
+              <section id="certifications">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-2xl font-bold">Certifications</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {resumeData.certifications.map((cert, index) => (
+                      <div key={index}>
+                        <p className="text-sm text-muted-foreground">{cert.year}</p>
+                        <h3 className="mt-1 font-semibold text-foreground">{cert.name}</h3>
+                        <p className="text-muted-foreground">{cert.issuer}</p>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </section>
+
+              <section id="achievements">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-2xl font-bold">Achievements</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {resumeData.achievements.map((ach, index) => (
+                       <div key={index}>
+                        <h3 className="font-semibold text-foreground">{ach.platform}</h3>
+                        <p className="text-muted-foreground">{ach.details}</p>
+                        {ach.link && <a href={ach.link} target="_blank" rel="noopener noreferrer" className="text-sm text-accent-foreground/80 hover:underline">Profile Link</a>}
+                      </div>
                     ))}
                   </CardContent>
                 </Card>
